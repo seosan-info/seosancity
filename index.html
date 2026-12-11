@@ -4958,6 +4958,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 #searchrow .searchbox{flex:1 1 100%;max-width:none}
 #list .card .chiprow .distbtn{border:0;font-family:inherit;cursor:pointer;background:#eef4ef;color:#2f6b4f;font-weight:700}
 #list .card .chiprow .distbtn:active{background:#e2eee6}
+/* 탭과 카드 사이에 끼는 중간 제목줄·요약 안내줄은 모두 감춘다 (카드만 바로) */
+.countbar,.grp,.mhead,.nearhead,.ntbar,.notice,.hints,.thint{display:none !important}
+#list > .grid:first-child,#list > .nearhead + .grid{margin-top:0}
 /* 히어로 배너·툴바·탭·서브칩·머리글 여백 압축 (첫 화면에 카드 더 많이) */
 .hero-inner{min-height:0;padding-top:11px;padding-bottom:11px}
 .hero h1{font-size:clamp(20px,5.5vw,26px)}
