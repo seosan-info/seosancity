@@ -5176,6 +5176,21 @@ main{padding-top:9px;padding-bottom:30px}
       var medb = card.querySelector('.medb');
       if (medb && !medb.children.length && medb.parentNode) medb.parentNode.removeChild(medb);
 
+      /* 할인 카드의 지점 주소 줄: 전화번호·긴 주소 중복은 줄인다 */
+      var br = card.querySelector('.braddr');
+      if (br && card.querySelector('a[href^="tel:"]')){
+        var seg = (br.textContent || '').split('·');
+        var keepS = [];
+        for (i = 0; i < seg.length; i++){
+          var sv = seg[i].trim();
+          if (!sv) continue;
+          if (/^0\d{1,2}-\d{3,4}-\d{4}$/.test(sv)) continue;              /* 전화번호 중복 */
+          if (i > 0){ var sl = shortLoc(sv); if (sl) sv = sl; }            /* 주소는 동 이름만 */
+          keepS.push(sv);
+        }
+        if (keepS.length) br.textContent = keepS.join(' · ');
+      }
+
       /* '● 지금 영업중' 배지를 이름 오른쪽으로 */
       var ob = card.querySelector('.badge.opennow');
       var idBox = card.querySelector('.card-id');
