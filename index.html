@@ -4949,6 +4949,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 #list .card .cid-row h3{flex:0 1 auto;min-width:0}
 #list .card .cid-row .badge{flex:0 0 auto;margin:0;padding:2px 6px;font-size:10.4px;letter-spacing:-.01em;white-space:nowrap}
 #list .card .cid-row .badge.opennow em{font-size:8.4px;margin-right:2px;vertical-align:0}
+/* 분류 칩 · 동 이름 칩 · 거리 칩을 한 줄에 같은 크기로 */
+#list .card .chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px;min-width:0}
+#list .card .chiprow .chip{margin-top:0;max-width:100%}
+#list .card .chiprow .distb{margin:0;padding:1px 7px;font-size:11px;flex:0 0 auto}
 /* 카드 안팎 여백·하단 버튼 높이 압축 (한 화면에 더 많은 카드) */
 #list .grid{gap:9px}
 #list .card{padding:13px 13px 11px;border-radius:15px}
@@ -5051,13 +5055,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
         for (i = 0; i < descs.length; i++) dtext += ' ' + txtOf(descs[i]);
       }
 
-      /* 주소: 동/읍/면만 */
+      /* 주소 줄은 지우고 동/읍/면 이름만 칩으로 옮긴다 (원본 데이터·검색은 그대로) */
       var ad = card.querySelector('.addr');
       var adSpan = ad ? ad.querySelector('span') : null;
-      if (adSpan){
-        var loc = shortLoc(adSpan.textContent || '');
-        if (loc) adSpan.textContent = loc;
-      }
+      var loc = adSpan ? shortLoc(adSpan.textContent || '') : '';
+      if (ad && ad.parentNode) ad.parentNode.removeChild(ad);
 
       var extra = document.createElement('div');
       extra.className = 'extra';
@@ -5154,6 +5156,26 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
       }
       var bwrap = card.querySelector('.badges');
       if (bwrap && !bwrap.children.length && bwrap.parentNode) bwrap.parentNode.removeChild(bwrap);
+
+      /* 분류 칩 옆에 동 이름 칩, 그 옆에 거리 칩을 같은 크기로 나란히 */
+      if (idBox){
+        var dchip = idBox.querySelector('.chip');
+        var dlist = idBox.querySelectorAll('.distb');
+        if (dchip || dlist.length || loc){
+          var crow2 = document.createElement('div');
+          crow2.className = 'chiprow';
+          if (dchip) idBox.insertBefore(crow2, dchip); else if (dlist.length) idBox.insertBefore(crow2, dlist[0]); else idBox.appendChild(crow2);
+          if (dchip) crow2.appendChild(dchip);
+          if (loc){
+            var lchip = document.createElement('span');
+            lchip.className = 'chip';
+            lchip.innerHTML = '\u{1F4CD} ';
+            lchip.appendChild(document.createTextNode(loc));
+            crow2.appendChild(lchip);
+          }
+          for (var di = 0; di < dlist.length; di++) crow2.appendChild(dlist[di]);
+        }
+      }
 
       /* 더보기 영역 붙이기 */
       var hasExtra = !!exdl;
