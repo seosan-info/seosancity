@@ -4952,7 +4952,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 /* 분류 칩 · 동 이름 칩 · 거리 칩을 한 줄에 같은 크기로 */
 #list .card .chiprow{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:3px;min-width:0}
 #list .card .chiprow .chip{margin-top:0;max-width:100%}
-#list .card .chiprow .distb{margin:0;padding:1px 7px;font-size:11px;flex:0 0 auto}
+#list .card .chiprow .distb{margin:0;padding:1px 7px;font-size:11px;flex:0 0 auto;cursor:pointer}
+/* 검색줄은 한 줄로 — '가까운순' 버튼은 감추고 거리 칩이 그 일을 한다 */
+.georow{display:none !important}
+#searchrow .searchbox{flex:1 1 100%;max-width:none}
+#list .card .chiprow .distbtn{border:0;font-family:inherit;cursor:pointer;background:#eef4ef;color:#2f6b4f;font-weight:700}
+#list .card .chiprow .distbtn:active{background:#e2eee6}
 /* 카드 안팎 여백·하단 버튼 높이 압축 (한 화면에 더 많은 카드) */
 #list .grid{gap:9px}
 #list .card{padding:13px 13px 11px;border-radius:15px}
@@ -5174,6 +5179,38 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
             crow2.appendChild(lchip);
           }
           for (var di = 0; di < dlist.length; di++) crow2.appendChild(dlist[di]);
+
+          /* 거리 칩: 누르면 위치 권한 요청 → 가까운 순 정렬 (다시 누르면 해제) */
+          var h3n = card.querySelector('h3');
+          var nm = h3n ? h3n.textContent.trim() : '';
+          var hasC = false;
+          try{ hasC = (typeof COORD !== 'undefined') && !!COORD[nm] && !!COORD[nm].length; }catch(e2){}
+          if (!dlist.length && hasC){
+            var db = document.createElement('button');
+            db.type = 'button';
+            db.className = 'chip distbtn';
+            db.setAttribute('aria-label', '내 위치로 가까운 순 정렬');
+            db.textContent = '\u{1F4CD} 거리';
+            db.addEventListener('click', function(e3){
+              e3.preventDefault(); e3.stopPropagation();
+              var g = document.getElementById('geobtn');
+              if (g) g.click();
+            });
+            crow2.appendChild(db);
+          } else {
+            for (var dj = 0; dj < dlist.length; dj++){
+              (function(sp){
+                sp.setAttribute('role', 'button');
+                sp.setAttribute('tabindex', '0');
+                sp.setAttribute('aria-label', '가까운 순 정렬 해제');
+                sp.addEventListener('click', function(e4){
+                  e4.preventDefault(); e4.stopPropagation();
+                  var g2 = document.getElementById('geobtn');
+                  if (g2) g2.click();
+                });
+              })(dlist[dj]);
+            }
+          }
         }
       }
 
