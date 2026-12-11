@@ -772,39 +772,6 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
 }
-/* 상단 컴팩트 조정 — 2026-12-11 */
-.searchbox{height:40px;padding:0 11px;border-radius:12px}
-.searchbox input{font-size:14.5px}
-.dealdock .dl-in{padding:5px 12px;min-height:42px}
-.dealdock b{font-size:12.2px}
-.dealdock .db-cta{padding:2px 8px;font-size:10.8px}
-@media(max-width:400px){
-  .dealdock .dl-in{padding:5px 10px;gap:6px;min-height:43px}
-  .dealdock b{font-size:11.8px}
-  .dealdock .db-cta{padding:2px 7px;font-size:10.1px}
-}
-@media(min-width:861px){
-  .dealdock .dl-in{padding:5px 16px;min-height:38px}
-  .dealdock b{font-size:13.4px}
-  .dealdock .db-cta{padding:3px 10px;font-size:11.8px}
-}
-:root{--dock-h:42px}
-/* ── 검색줄 위치버튼·카드 설명 접기 — 2026-12-11 ── */
-.searchrow{flex-wrap:wrap;gap:8px}
-.searchrow .georow{margin-top:0;flex:0 0 auto;gap:0}
-.searchrow .geobtn{height:40px;padding:0 12px;font-size:12.3px;white-space:nowrap}
-.searchrow .geomsg{flex:0 0 100%;margin:2px 0 0}
-.searchrow .geomsg:empty{display:none}
-#list .card p.desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-#list .card.dc-open p.desc{display:block;-webkit-line-clamp:unset;overflow:visible}
-#list .card .dc-more{margin:3px 0 0;padding:2px 0;border:0;background:none;color:var(--green-d);
-  font:inherit;font-size:12.1px;font-weight:750;letter-spacing:-.02em;cursor:pointer;line-height:1.4}
-#list .card .dc-more::after{content:" ▾"}
-#list .card.dc-open .dc-more::after{content:" ▴"}
-@media(hover:hover){#list .card .dc-more:hover{color:var(--green)}}
-/* ── 상단 업데이트 문구 숨김·푸터 표기 — 2026-12-11 ── */
-.countbar{display:none!important}
-footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2);letter-spacing:-.01em}
 </style>
 <style>
 /* ── 서산 시내권 추가 ─────────────────────────────── */
@@ -1417,6 +1384,39 @@ body.lock{overflow:hidden}
   .hd-lead{padding:12px 13px}
   .hd-lead h2{font-size:15.6px}
 }
+/* 상단 컴팩트 조정 — 2026-12-11 */
+.searchbox{height:40px;padding:0 11px;border-radius:12px}
+.searchbox input{font-size:14.5px}
+.dealdock .dl-in{padding:5px 12px;min-height:42px}
+.dealdock b{font-size:12.2px}
+.dealdock .db-cta{padding:2px 8px;font-size:10.8px}
+@media(max-width:400px){
+  .dealdock .dl-in{padding:5px 10px;gap:6px;min-height:43px}
+  .dealdock b{font-size:11.8px}
+  .dealdock .db-cta{padding:2px 7px;font-size:10.1px}
+}
+@media(min-width:861px){
+  .dealdock .dl-in{padding:5px 16px;min-height:38px}
+  .dealdock b{font-size:13.4px}
+  .dealdock .db-cta{padding:3px 10px;font-size:11.8px}
+}
+:root{--dock-h:42px}
+/* ── 검색줄 위치버튼·카드 설명 접기 — 2026-12-11 ── */
+.searchrow{flex-wrap:wrap;gap:8px}
+.searchrow .georow{margin-top:0;flex:0 0 auto;gap:0}
+.searchrow .geobtn{height:40px;padding:0 12px;font-size:12.3px;white-space:nowrap}
+.searchrow .geomsg{flex:0 0 100%;margin:2px 0 0}
+.searchrow .geomsg:empty{display:none}
+#list .card p.desc{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#list .card.dc-open p.desc{display:block;-webkit-line-clamp:unset;overflow:visible}
+#list .card .dc-more{margin:3px 0 0;padding:2px 0;border:0;background:none;color:var(--green-d);
+  font:inherit;font-size:12.1px;font-weight:750;letter-spacing:-.02em;cursor:pointer;line-height:1.4}
+#list .card .dc-more::after{content:" ▾"}
+#list .card.dc-open .dc-more::after{content:" ▴"}
+@media(hover:hover){#list .card .dc-more:hover{color:var(--green)}}
+/* ── 상단 업데이트 문구 숨김·푸터 표기 — 2026-12-11 ── */
+.countbar{display:none!important}
+footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2);letter-spacing:-.01em}
 </style>
 <meta name="google-site-verification" content="LnQcZxpckdjcC6m1n7itm77sTdT8FqLbrXxszqJqA2k" />
 <meta name="naver-site-verification" content="01f150ed731255cdedc901c8637d83a8ed151143" />
