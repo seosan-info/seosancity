@@ -4981,8 +4981,9 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 }
 #list .card .extra{display:none}
 #list .card.dc-open .extra{display:block}
-#list .card .extra .facts{margin:9px 0 0;padding:9px 0 0;border-top:1px dashed var(--line2)}
-#list .card .extra p.specs{margin:9px 0 0}
+#list .card .extra .facts{margin:7px 0 0;padding:7px 0 0;border-top:1px dashed var(--line2)}
+#list .card .extra p.specs{margin:7px 0 0}
+#list .card .dc-more{align-self:flex-start;display:inline-block;text-align:left;margin-top:4px;font-size:12.2px}
 </style>
 <script>
 /* 카드 슬림화 + 설명 2줄 접기 · 더보기 토글 — 2026-12-11
@@ -5084,10 +5085,11 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
       }
 
       /* facts 줄 정리 */
+      var keepRows = [];
       var dls = card.querySelectorAll('dl.facts');
       for (i = 0; i < dls.length; i++){
         var rows = rowsOf(dls[i]);
-        for (j = rows.length - 1; j >= 0; j--){
+        for (j = 0; j < rows.length; j++){
           row = rows[j];
           if (!row.parentNode) continue;
           dt = row.querySelector('dt');
@@ -5100,12 +5102,12 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
           if (HOUR[lab]){
             row.parentNode.removeChild(row);
             var na = dd && dd.className && /\bna\b/.test(dd.className);
-            if (!na && !hasTime(dtext)) pushRow(row);   /* '전화 문의' 같은 빈 줄·설명 중복 시간은 넣지 않는다 */
+            if (!na && !hasTime(dtext)) keepRows.push(row);   /* '전화 문의' 같은 빈 줄·설명 중복 시간은 넣지 않는다 */
             continue;
           }
           if (HIDE[lab]){
             row.parentNode.removeChild(row);
-            pushRow(row);
+            keepRows.push(row);
             continue;
           }
           if (lab === '장소' && dd){
@@ -5122,6 +5124,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
           }
         }
       }
+      for (i = 0; i < keepRows.length; i++) pushRow(keepRows[i]);
       /* 빈 facts 상자 정리 */
       var dls2 = card.querySelectorAll('dl.facts');
       for (i = 0; i < dls2.length; i++){
