@@ -3260,32 +3260,15 @@ function hdWon(n){
   const v = Math.round(Number(n) || 0);
   return v > 0 ? v.toLocaleString('ko-KR') + '원' : '';
 }
-function hdCardHref(url){
-  try{
-    if (!/Android/i.test(navigator.userAgent)) return { href: url, blank: true };
-    if (/KAKAOTALK|NAVER\(inapp|Daangn|DaumApps|Instagram|FBAN|FBAV|Line\//i.test(navigator.userAgent)) return { href: url, blank: true };
-    const u = new URL(url, location.href);
-    if ((u.protocol !== 'https:' && u.protocol !== 'http:') || !/(^|\.)coupang\.com$/i.test(u.hostname)) return { href: url, blank: true };
-    const path = (u.pathname || '/') + (u.search || '');
-    return {
-      href: 'intent://' + u.host + path + '#Intent;scheme=' + u.protocol.slice(0, -1)
-        + ';action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE'
-        + ';package=com.coupang.mobile'
-        + ';S.browser_fallback_url=' + encodeURIComponent(u.href) + ';end',
-      blank: false
-    };
-  }catch(e){ return { href: url, blank: true }; }
-}
 function hdCard(d){
   const name = hdEsc(d.name || d.title || '핫딜 상품');
   const off = Math.round(Number(d.discount || d.discountRate || 0));
   const img = hdHttp(d.image || d.imageUrl || d.thumbnail);
   const url = hdHttp(d.url || d.link) || HOTDEAL_URL;
-  const linkInfo = hdCardHref(url);
   const badge = off > 0 ? `<span class="hd-off">${off}%</span>`
     : (d.rocket ? `<span class="hd-off hd-off-rk">🚀 로켓</span>`
                 : `<span class="hd-off hd-off-live">실시간 특가</span>`);
-  return `<a class="hd-card" href="${hdEsc(linkInfo.href)}"${linkInfo.blank ? ' target="_blank"' : ''} rel="noopener noreferrer sponsored"`
+  return `<a class="hd-card" href="${hdEsc(url)}" target="_blank" rel="noopener noreferrer sponsored"`
     + ` aria-label="${name} — 쿠팡에서 실시간 특가 확인 (새 탭)">`
     + `<span class="hd-ph">${img ? `<img src="${hdEsc(img)}" alt="" loading="lazy" decoding="async">` : ''}${badge}</span>`
     + `<span class="hd-body"><span class="hd-name">${name}</span>`
