@@ -3261,6 +3261,17 @@ function renderFav(){
    값은 매시 갱신되는 최신 핫딜 그대로다. 실패해도 기존 화면은 그대로 둔다. */
 const HOTDEAL_JSON = 'https://seosan-info.github.io/hotdeal/deals.json';
 const HOTDEAL_URL  = 'https://seosan-info.github.io/hotdeal/';
+/* 앱 모드(홈 화면에 추가해서 연 경우)에서만 hotdeal/?app=1 로 보낸다.
+   그 페이지에서만 카드가 intent:// 로 쿠팡 앱에 바로 넘어가고,
+   일반 브라우저 접속은 지금처럼 쿠팡 링크로 바로 간다. */
+const HD_APP = (() => {
+  try {
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+      || navigator.standalone === true;
+  } catch (e) { return false; }
+})();
+const HOTDEAL_APP = HOTDEAL_URL + '?app=1';
+const hdHome = () => HD_APP ? HOTDEAL_APP : HOTDEAL_URL;
 const HD_TTL = 5 * 60 * 1000;   /* 5분 캐시 — 탭을 오갈 때마다 받지 않는다 */
 const HD_SHOW = 12;             /* 탭에는 앞 12개만, 나머지는 전체 페이지에서 */
 let HD_ITEMS = null, HD_AT = 0, HD_BUSY = false, HD_FAIL = false;
@@ -3280,7 +3291,7 @@ function hdCard(d){
   const price = Math.round(Number(d.price || 0));
   const orig = Math.round(Number(d.originalPrice || 0));
   const img = hdHttp(d.image || d.imageUrl || d.thumbnail);
-  const url = hdHttp(d.url || d.link) || HOTDEAL_URL;
+  const url = HD_APP ? HOTDEAL_APP : (hdHttp(d.url || d.link) || HOTDEAL_URL);
   const imgBadge = off > 0 ? `<span class="hd-badge-img gb">${off}%</span>`
     : (d.rocket ? `<span class="hd-badge-img rk">로켓</span>` : '');
   const tags = [];
@@ -3295,7 +3306,7 @@ function hdCard(d){
     ? `<span class="hd-disc">${off}%</span><span class="hd-price">${hdWon(price)}</span>${orig > price ? `<span class="hd-orig">${hdWon(orig)}</span>` : ''}`
     : `<span class="hd-price">${hdWon(price)}</span>`;
   return `<a class="hd-card" href="${hdEsc(url)}" target="_blank" rel="noopener noreferrer sponsored"`
-    + ` aria-label="${name} — 쿠팡에서 최저가 확인 (새 탭)">`
+    + ` aria-label="${name} — ${HD_APP ? '쿠팡 최저가 열기 (새 탭)' : '쿠팡에서 최저가 확인 (새 탭)'}">`
     + `<span class="hd-ph">${img ? `<img src="${hdEsc(img)}" alt="" loading="lazy" decoding="async">` : ''}${imgBadge}</span>`
     + `<span class="hd-body">`
     + `<span class="hd-name">🔥 ${name}</span>`
@@ -3308,7 +3319,7 @@ function hdNote(){
   return `<p class="hd-topnote">이 페이지의 쿠팡 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>`;
 }
 function hdTail(){
-  return `<a class="hd-all" href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer">전체 ${HD_TOTAL || ''}개 핫딜 더보기 →</a>`;
+  return `<a class="hd-all" href="${hdHome()}" target="_blank" rel="noopener noreferrer">전체 ${HD_TOTAL || ''}개 핫딜 더보기 →</a>`;
 }
 function hdPaint(){
   if (!el || !el.list || state.tier !== 'hotdeal') return;
@@ -3316,14 +3327,14 @@ function hdPaint(){
   el.count.innerHTML = `<span class="where">🔥 실시간핫딜</span> <b>${HD_ITEMS ? Math.min(n, HD_SHOW) : '·'}</b>개 상품`;
   if (n){
     const head = `<div class="hd-head"><div class="hd-head-t">🛒 오늘의 쿠팡 최저가</div>`
-      + `<a class="hd-head-more" href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer">전체 ${HD_TOTAL || n}개 보기 →</a></div>`;
+      + `<a class="hd-head-more" href="${hdHome()}" target="_blank" rel="noopener noreferrer">전체 ${HD_TOTAL || n}개 보기 →</a></div>`;
     el.list.innerHTML = `<div class="hd-box">${head}${hdNote()}<div class="hd-list">${HD_ITEMS.slice(0, HD_SHOW).map(hdCard).join('')}</div></div>` + hdTail();
     return;
   }
   if (HD_FAIL){
     el.list.innerHTML = hdNote() + `<div class="hd-err"><p>지금은 실시간 핫딜을 불러오지 못했어요.<br>잠시 뒤 다시 눌러 주세요.</p>`
       + `<button type="button" id="hd-retry">다시 시도</button>`
-      + `<a href="${HOTDEAL_URL}" target="_blank" rel="noopener noreferrer">핫딜 페이지 바로 열기 →</a></div>` + hdTail();
+      + `<a href="${hdHome()}" target="_blank" rel="noopener noreferrer">핫딜 페이지 바로 열기 →</a></div>` + hdTail();
     const rb = document.getElementById('hd-retry');
     if (rb) rb.addEventListener('click', () => { HD_FAIL = false; hdPaint(); hdFetch(); });
     return;
@@ -3350,6 +3361,11 @@ function hdFetch(){
 function renderHotdeal(){
   hdPaint();
   if (!HD_ITEMS || Date.now() - HD_AT > HD_TTL) hdFetch();
+}
+/* 앱 모드에서는 상단 띠배너도 ?app=1 주소로 (일반 접속은 그대로) */
+if (HD_APP){
+  const _dock = document.querySelector('.dealdock');
+  if (_dock) _dock.setAttribute('href', HOTDEAL_APP);
 }
 /* ── 세부 필터에 🟢 지금 문 연 곳 칩 추가 (즐겨찾기는 9번째 탭으로 일원화) ── */
 function addFavChips(){
