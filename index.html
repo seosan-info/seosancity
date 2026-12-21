@@ -3742,6 +3742,7 @@ function nsDistance(a, b, c, d){
 /* Worker 프록시 → TAGO items 배열 */
 function nsItems(path, params){
   const q = new URLSearchParams();
+  q.set('cityCode', NS_CITY);   /* TAGO 노선·정류장 조회(getRouteAcctoThrghSttnList 등)는 cityCode 필수 — 누락 시 totalCount 0 */
   for (const k in params) if (params[k] != null) q.set(k, params[k]);
   /* 응답 없는 1개 노선이 전체를 붙잡지 않게 4.5초에 끊는다 */
   const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
@@ -3814,7 +3815,7 @@ function nsRouteStops(rid){
       if (o && o.v && Date.now() - o.t < 6 * 3600 * 1000) return Promise.resolve(o.v);
     }
   } catch(e){}
-  return nsItems('BusRouteInfoInqireService/getRouteAcctoThrghSttnList', { routeId:rid, numOfRows:400 })
+  return nsItems('BusRouteInfoInqireService/getRouteAcctoThrghSttnList', { cityCode:NS_CITY, routeId:rid, numOfRows:400 })
     .then(list => {
       const v = list.map(s => ({ nodeid:String(s.nodeid || ''), nodenm:String(s.nodenm || ''), nodeord:Number(s.nodeord) || 0 }));
       try { localStorage.setItem(key, JSON.stringify({ t:Date.now(), v:v })); } catch(e){}
@@ -5126,7 +5127,8 @@ function bmOpen(no){
 /* 정적 routes.json에 없는 노선 → TAGO에서 정류장·방향을 즉석 조회 (111·732 등) */
 const BM_API = 'https://seosan-bus.aitalk-private.workers.dev/';
 function bmTago(p){
-  return fetch(BM_API + '?path=' + p + '&_=' + Date.now(), { cache: 'no-store' })
+  const c = /[?&]cityCode=/.test(p) ? p : (p + '&cityCode=' + NS_CITY);
+  return fetch(BM_API + '?path=' + c + '&_=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 }
 function bmItems(j){
@@ -5268,7 +5270,7 @@ function rlStops(rid){
   if (!rid) return Promise.resolve(null);
   const hit = RLOC.stops[rid];
   if (hit) return hit;
-  const p = fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&routeId=' + encodeURIComponent(rid) + '&numOfRows=300&pageNo=1&_=' + Date.now(), { cache: 'no-store' })
+  const p = fetch(RLOC.path + 'BusRouteInfoInqireService/getRouteAcctoThrghSttnList&cityCode=' + NS_CITY + '&routeId=' + encodeURIComponent(rid) + '&numOfRows=300&pageNo=1&_=' + Date.now(), { cache: 'no-store' })
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
     .then(j => bmItems(j).map(s => ({ ord: Math.round(+s.nodeord), nm: String(s.nodenm || ''), lat: +s.gpslati, lng: +s.gpslong, id: s.nodeid }))
       .filter(s => isFinite(s.lat) && isFinite(s.lng) && isFinite(s.ord)).sort((a, b) => a.ord - b.ord))
