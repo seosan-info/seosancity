@@ -4931,6 +4931,68 @@ function nstopBind(){
   nstopStart();
 }
 
+/* ══ 🧪 탭별 맥락형 쿠팡 1줄 네이티브 카드 (2026-12-24 · seosancity 단독 테스트) ═════════
+   병원·약국(clinic) · 아이 나들이(kids) · 축제·공연(events) 탭 목록의 3번째 카드 뒤에
+   a.ctxdeal 1줄 카드 1장을 끼워 넣는다. 팝업·하단 고정 배너 없음, DATA 배열은 건드리지 않는다.
+   · 상품·가격·링크: 2026-12-24 10:22 KST 기준 seosan-info/hotdeal/deals.json 의 featured
+     (link.coupang.com 단축 링크, 링크 200 확인)를 그대로 쓴다.
+   · 클릭 집계: site_stats/seosancity/tabs/ctx_{hospital|trip|fest} — 기존 statSend 재사용.
+     RTDB 규칙상 새 최상위 키(ctx_deal 등)는 401이라 이미 열려 있는 tabs/* 경로에 쌓는다.
+     ?notrack=1 · navigator.webdriver · file: · localStorage 제외는 statOff() 그대로 적용된다. */
+const CTX_DEALS = {
+  clinic: { key:'hospital', name:'세타필 모이스춰라이징 로션 591ml', price:12100, off:51,
+            url:'https://link.coupang.com/a/jfoQUlQm4G', c:'#2f6ea8' },
+  kids:   { key:'trip',     name:'페이퍼플레인키즈 아동 방수 털부츠', price:22660, off:52,
+            url:'https://link.coupang.com/a/jammtk5fAO', c:'#3f7f4f' },
+  events: { key:'fest',     name:'모다까사 한파용 자가발열 극세사 겨울이불', price:26070, off:24,
+            url:'https://link.coupang.com/a/jrb4cFmq5I', c:'#a8450f' }
+};
+function statCtxDeal(key){
+  try{
+    if (statOff()) return;
+    const k = String(key || '').replace(/[^a-z0-9_]/gi, '');
+    if (!k) return;
+    const o = {};
+    o['tabs/ctx_' + k] = {'.sv':{increment:1}};
+    statSend(o);
+  }catch(e){}
+}
+function ctxDealHTML(t){
+  const d = CTX_DEALS[t]; if (!d) return '';
+  const won = Math.round(d.price).toLocaleString('ko-KR') + '원';
+  const name = String(d.name).replace(/[&<>"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m]));
+  return `<a class="ctxdeal" data-ctx-deal="${d.key}" style="--c:${d.c}" href="${d.url}" target="_blank" rel="noopener noreferrer sponsored"`
+    + ` aria-label="광고 · 쿠팡 파트너스 — ${name} ${d.off}% ${won}">`
+    + `<span class="ctx-main"><span class="ctx-name">${name}</span>`
+    + `<span class="ctx-price"><b>${d.off}%</b>${won}</span><span class="ctx-arrow" aria-hidden="true">›</span></span>`
+    + `<span class="ctx-note"><span class="ctx-ad">광고 · 쿠팡 파트너스</span> 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</span>`
+    + `</a>`;
+}
+function ctxDealMount(){
+  try{
+    const list = el && el.list; if (!list) return;
+    const old = list.querySelector('.ctxdeal');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    if (!state || (state.tier !== 'clinic' && state.tier !== 'kids' && state.tier !== 'events')) return;
+    if (state.pos) return;                      /* 내 위치 순(nearby) 화면은 구조가 달라 넣지 않는다 */
+    const html = ctxDealHTML(state.tier); if (!html) return;
+    const grid = list.querySelector('.grid'); if (!grid) return;
+    const cards = grid.querySelectorAll(':scope > article.card');
+    const box = document.createElement('template');
+    box.innerHTML = html;
+    const card = box.content.firstChild;
+    if (cards.length >= 3) cards[2].parentNode.insertBefore(card, cards[2].nextSibling);
+    else if (cards.length) cards[cards.length - 1].parentNode.appendChild(card);
+    else grid.appendChild(card);
+  }catch(e){}
+}
+const _renderCtx0 = render;
+render = function(){ _renderCtx0(); ctxDealMount(); };
+if (el && el.list) el.list.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('[data-ctx-deal]');
+  if (a) statCtxDeal(a.getAttribute('data-ctx-deal'));
+});
+
 renderAll();
 
 /* 메인 화면 렌더링을 마친 뒤 버스 탭 자료를 백그라운드로 미리 받아 둔다 — 탭 클릭 즉시 표시 */
@@ -5518,7 +5580,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
     busy = true;
     try{
       var kind = state && state.tier;
-      var want = (kind === 'deal' || kind === 'kids') ? kind : null;
+      var want = (kind === 'deal') ? kind : null;   /* 2026-12-24 아이 나들이는 맥락형 1줄 카드(ctxdeal)가 대신한다 — 리틀리 인피드 종료(12/14) */
       var cur = list.querySelector('[data-infeed]');
       if (cur && want && cur.getAttribute('data-infeed') === want) return;
       if (cur && cur.parentNode) cur.parentNode.removeChild(cur);
@@ -6339,5 +6401,35 @@ main{padding-top:9px;padding-bottom:30px}
   }
 })();
 </script>
+<style id="ctxdeal-css">
+/* ── 🧪 탭별 맥락형 쿠팡 1줄 네이티브 카드 (2026-12-24 · seosancity 단독 테스트) ── */
+#list .ctxdeal{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;
+  padding:9px 12px 8px;border:1px solid var(--line);border-left:3px solid var(--c,var(--green));border-radius:13px;
+  background:var(--paper);box-shadow:var(--sh1);text-decoration:none;color:var(--ink);line-height:1.3;
+  transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+@media(hover:hover){#list .ctxdeal:hover{transform:translateY(-1px);box-shadow:var(--sh2);border-color:#d8dfd7}}
+#list .ctxdeal:active{transform:translateY(0)}
+#list .ctxdeal:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ctx-main{display:flex;align-items:center;gap:8px;min-width:0}
+.ctx-name{flex:1 1 auto;min-width:0;font-size:12.8px;font-weight:750;letter-spacing:-.025em;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx-price{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:4px;font-size:12.4px;font-weight:800;
+  letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.ctx-price b{font-size:13px;font-weight:850;color:#d5372a}
+.ctx-arrow{flex:0 0 auto;margin-left:-3px;font-size:16px;font-weight:700;line-height:1;color:var(--muted2)}
+.ctx-note{display:flex;flex-wrap:wrap;align-items:center;gap:1px 5px;font-size:9.5px;font-weight:500;line-height:1.42;
+  color:var(--muted2);letter-spacing:-.005em;word-break:keep-all}
+.ctx-ad{flex:0 0 auto;padding:1px 5px;border-radius:4px;background:#f1f3ee;color:#6f7a73;font-size:9.3px;font-weight:700;
+  letter-spacing:-.01em;line-height:1.35;white-space:nowrap}
+@media(max-width:400px){
+  #list .ctxdeal{padding:8px 10px 7px;border-radius:12px}
+  .ctx-main{gap:6px}
+  .ctx-name{font-size:12.4px}
+  .ctx-price{font-size:11.8px;gap:3px}
+  .ctx-price b{font-size:12.4px}
+  .ctx-note{font-size:9.2px;gap:1px 4px}
+  .ctx-ad{font-size:9px;padding:1px 4px}
+}
+</style>
 </body>
 </html>
