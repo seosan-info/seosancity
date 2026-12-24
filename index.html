@@ -5552,7 +5552,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
 /* ══ 인피드 특가 안내 카드 ════════════════════════════════════════════════
    🎁 내주변할인 목록의 3번째 카드 뒤(목록이 3개 미만이면 맨 끝)에
    기존 .card 모양을 그대로 따르는 실시간 쿠팡 특가(hotdeal) 안내 카드 1장을 끼워 넣는다.
-   2026-12-24: 12/14 종료된 리틀리(coupanghalin) 링크를 hotdeal 페이지로 교체했다.
+   2026-12-24: 12/14 종료된 옛 리틀리 링크를 hotdeal 페이지로 교체했다.
    DATA(deal) 배열에는 아무것도 넣지 않으므로 탭 카운트·08:30·14:00 갱신과 무관하다. */
 (function(){
   if (window.__infeedDealCard) return;
@@ -6411,13 +6411,13 @@ main{padding-top:9px;padding-bottom:30px}
 @media(hover:hover){#list .ctxdeal:hover{transform:translateY(-1px);box-shadow:var(--sh2);border-color:#f0d2bd}}
 #list .ctxdeal:active{transform:translateY(0)}
 #list .ctxdeal:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.ctx-name{display:block;min-width:0;font-size:12.8px;font-weight:750;letter-spacing:-.025em;color:var(--ink);
+.ctx-name{display:block;min-width:0;font-size:12.8px;font-weight:750;letter-spacing:-.025em;color:var(--ink);line-height:1.45;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctx-row{display:flex;align-items:center;gap:7px;min-width:0}
 .ctx-ad{flex:0 0 auto;display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;
   background:linear-gradient(180deg,#fff1e6,#ffe4d2);border:1px solid #f8c7a6;color:#b93c0b;
   font-size:9.6px;font-weight:850;letter-spacing:-.01em;line-height:1.4;white-space:nowrap}
-.ctx-price{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:4px;font-size:12.4px;font-weight:800;
+.ctx-price{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:4px;font-size:12.4px;font-weight:800;line-height:1.5;
   letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .ctx-price b{font-size:13px;font-weight:850;color:#d5372a}
 .ctx-cta{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;
