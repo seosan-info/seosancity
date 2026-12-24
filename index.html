@@ -7,6 +7,7 @@
 <meta name="description" content="서산 생활정보 — 심야약국·일요일 문 연 병원·약국·소아과, 시내·시외버스 시간표·실시간 도착, 아이랑 갈 만한 곳(간월암·해미읍성·개심사), 축제·공연·전시, 대형마트·전통시장 휴무일과 동네 할인까지 한눈에 확인하세요.">
 <meta name="keywords" content="심야약국, 일요일 병원, 아이 나들이, 서산, 간월암, 서산 해미읍성, 서산 개심사, 서산 버드랜드, 서산 삼길포항, 제37회 성탄문화축제, 롯데마트 서산점, 서산 병원, 시내버스 시간표, 야간병원, 아이랑 갈만한곳, 마트 휴무일, 축제">
 <meta name="theme-color" content="#f5f6f2">
+<meta name="msvalidate.01" content="012893B00B7B590B36D1CFA6C1F31504">
 <meta property="og:type" content="website">
 <meta property="og:title" content="서산 심야약국·일요일 병원·마트 휴무일·아이 나들이 생활정보 | 서산생활정보">
 <meta property="og:description" content="서산 생활정보 — 심야약국·일요일 문 연 병원·약국·소아과, 시내·시외버스 시간표·실시간 도착, 아이랑 갈 만한 곳(간월암·해미읍성·개심사), 축제·공연·전시, 대형마트·전통시장 휴무일과 동네 할인까지 한눈에 확인하세요.">
@@ -1313,7 +1314,7 @@ body.lock{overflow:hidden}
   .hero-inner{min-height:clamp(210px,18vw,240px);padding-top:26px;padding-bottom:26px}
 }
 /* ── 상단 리틀리 띠: 크기·가독성 확대 + 또렷한 반짝임 (2026-12-06 반짝임 강화) ──
-   · 링크(https://litt.ly/coupanghalin)·새 탭 열기 동작은 그대로 두고 모양만 키운다.
+   · 새 탭 열기 동작은 그대로 두고 모양만 키운다.
    · 띠 전체를 2.8초마다 한 번, 밝은 흰 빛줄기가 왼쪽에서 오른쪽으로 선명하게 스쳐 지나간다.
    · '보러가기' 알약은 2.8초마다 따뜻한 광택이 스치고, 2.2초마다 흰 테두리 광채가 또렷하게 번진다.
    · 움직임을 줄여 달라 한 사용자(prefers-reduced-motion)에게도 이 홍보 띠의 반짝임은 유지한다
@@ -4962,10 +4963,12 @@ function ctxDealHTML(t){
   const won = Math.round(d.price).toLocaleString('ko-KR') + '원';
   const name = String(d.name).replace(/[&<>"]/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[m]));
   return `<a class="ctxdeal" data-ctx-deal="${d.key}" style="--c:${d.c}" href="${d.url}" target="_blank" rel="noopener noreferrer sponsored"`
-    + ` aria-label="광고 · 쿠팡 파트너스 — ${name} ${d.off}% ${won}">`
-    + `<span class="ctx-main"><span class="ctx-name">${name}</span>`
-    + `<span class="ctx-price"><b>${d.off}%</b>${won}</span><span class="ctx-arrow" aria-hidden="true">›</span></span>`
-    + `<span class="ctx-note"><span class="ctx-ad">광고 · 쿠팡 파트너스</span> 쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</span>`
+    + ` aria-label="특가 · 광고 — ${name} ${d.off}% ${won}, 특가 보기">`
+    + `<span class="ctx-name">${name}</span>`
+    + `<span class="ctx-row"><span class="ctx-ad">🔥 특가 · 광고</span>`
+    + `<span class="ctx-price"><b>${d.off}%</b>${won}</span>`
+    + `<span class="ctx-cta">특가 보기 →</span></span>`
+    + `<span class="ctx-note">쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.</span>`
     + `</a>`;
 }
 function ctxDealMount(){
@@ -5546,30 +5549,28 @@ bmList.addEventListener('keydown', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden) bmClose(); });
 
 
-/* ══ 인피드 특가 카드(리틀리) ══════════════════════════════════════════════
-   🎁 내주변할인 · 🚗 아이 나들이 목록의 3번째 카드 뒤(목록이 3개 미만이면 맨 끝)에
-   기존 .card 모양을 그대로 따르는 특가 카드 1장을 끼워 넣는다.
-   DATA(deal/kids) 배열에는 아무것도 넣지 않으므로 탭 카운트·08:30·14:00 갱신과 무관하다. */
+/* ══ 인피드 특가 안내 카드 ════════════════════════════════════════════════
+   🎁 내주변할인 목록의 3번째 카드 뒤(목록이 3개 미만이면 맨 끝)에
+   기존 .card 모양을 그대로 따르는 실시간 쿠팡 특가(hotdeal) 안내 카드 1장을 끼워 넣는다.
+   2026-12-24: 12/14 종료된 리틀리(coupanghalin) 링크를 hotdeal 페이지로 교체했다.
+   DATA(deal) 배열에는 아무것도 넣지 않으므로 탭 카운트·08:30·14:00 갱신과 무관하다. */
 (function(){
   if (window.__infeedDealCard) return;
   window.__infeedDealCard = true;
-  /* 2026-12-08 litt.ly/coupanghalin 실제 특가 기준 — 가격·상품이 바뀌면 이 블록만 고치면 된다. */
+  /* 2026-12-24 — 상품·가격이 매일 바뀌는 특가는 hotdeal 페이지에서 실시간으로 보여 준다. */
   var DEF = {
-    deal: { icon:'🎁', title:'프로쉬·프릴·디딤대 오늘의 역대급 특가', badge:'오늘만 역대급',
-            desc:'프로쉬 식기세척기 세제 30p 3개 · 프릴 주방세제 700ml 2개 · 버드시아 논슬립 2단 디딤대 외 22종',
-            go:'오늘 특가 바로 확인' },
-    kids: { icon:'🎒', title:'세타필 베이비 로션·영유아 칫솔 오늘의 육아 특가', badge:'육아·겨울 필수',
-            desc:'세타필 베이비 데일리 로션 400ml · 조르단 스텝1 칫솔 6개 · 티지엠 실리콘 턱받이 외',
-            go:'특가 상품 보러가기' }
+    deal: { icon:'🔥', title:'실시간 쿠팡 특가 한눈에 보기', badge:'매일 바뀌는 특가',
+            desc:'로켓배송·오늘만 특가를 한 페이지에 모아 둡니다. 상품과 가격은 실시간으로 바뀝니다.',
+            go:'실시간 특가 보기', href:'https://seosan-info.github.io/hotdeal/' }
   };
   function infeedCardHTML(kind){
     var d = DEF[kind];
     return '<div class="card infeed" data-infeed="' + kind + '">'
       + '<div class="card-top"><span class="ico" aria-hidden="true">' + d.icon + '</span>'
       + '<div class="card-id"><h3>' + d.title + '</h3>'
-      + '<span class="chip ifchip">' + d.badge + ' · 쿠팡 로켓배송</span></div></div>'
+      + '<span class="chip ifchip">' + d.badge + '</span></div></div>'
       + '<p class="desc">' + d.desc + '</p>'
-      + '<div class="acts"><a class="btn infeed-go" href="https://litt.ly/coupanghalin" target="_blank" rel="noopener" data-infeed-go="' + kind + '">' + d.go + ' →</a></div>'
+      + '<div class="acts"><a class="btn infeed-go" href="' + d.href + '" target="_blank" rel="noopener noreferrer" data-infeed-go="' + kind + '">' + d.go + ' →</a></div>'
       + '</div>';
   }
   var busy = false;
@@ -5600,8 +5601,8 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bm.hidden
     }catch(e){}
     finally{ setTimeout(function(){ busy = false; }, 0); }
   }
-  /* 클릭 집계는 리틀리(litt.ly) 자체 통계로 본다.
-     site_stats 는 조회수·탭 경로만 쓰기 허용이라 littly/* 를 새로 쓰면 거부되므로 시도하지 않는다. */
+  /* 클릭 집계는 hotdeal 페이지 자체 통계로 본다.
+     site_stats 는 조회수·탭 경로만 쓰기 허용이라 새 경로를 따로 쓰면 거부되므로 시도하지 않는다. */
   var _renderInfeed = render;
   render = function(){ _renderInfeed(); infeedMount(); };
   /* 전주처럼 render() 를 거치지 않고 목록을 다시 그리는 패치(80곳 더 보기)도
@@ -6403,32 +6404,36 @@ main{padding-top:9px;padding-bottom:30px}
 </script>
 <style id="ctxdeal-css">
 /* ── 🧪 탭별 맥락형 쿠팡 1줄 네이티브 카드 (2026-12-24 · seosancity 단독 테스트) ── */
-#list .ctxdeal{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;
+#list .ctxdeal{grid-column:1/-1;display:flex;flex-direction:column;justify-content:center;gap:3px;min-width:0;
   padding:9px 12px 8px;border:1px solid var(--line);border-left:3px solid var(--c,var(--green));border-radius:13px;
   background:var(--paper);box-shadow:var(--sh1);text-decoration:none;color:var(--ink);line-height:1.3;
   transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-@media(hover:hover){#list .ctxdeal:hover{transform:translateY(-1px);box-shadow:var(--sh2);border-color:#d8dfd7}}
+@media(hover:hover){#list .ctxdeal:hover{transform:translateY(-1px);box-shadow:var(--sh2);border-color:#f0d2bd}}
 #list .ctxdeal:active{transform:translateY(0)}
 #list .ctxdeal:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.ctx-main{display:flex;align-items:center;gap:8px;min-width:0}
-.ctx-name{flex:1 1 auto;min-width:0;font-size:12.8px;font-weight:750;letter-spacing:-.025em;color:var(--ink);
+.ctx-name{display:block;min-width:0;font-size:12.8px;font-weight:750;letter-spacing:-.025em;color:var(--ink);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctx-row{display:flex;align-items:center;gap:7px;min-width:0}
+.ctx-ad{flex:0 0 auto;display:inline-flex;align-items:center;padding:1px 6px;border-radius:6px;
+  background:linear-gradient(180deg,#fff1e6,#ffe4d2);border:1px solid #f8c7a6;color:#b93c0b;
+  font-size:9.6px;font-weight:850;letter-spacing:-.01em;line-height:1.4;white-space:nowrap}
 .ctx-price{flex:0 0 auto;display:inline-flex;align-items:baseline;gap:4px;font-size:12.4px;font-weight:800;
   letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .ctx-price b{font-size:13px;font-weight:850;color:#d5372a}
-.ctx-arrow{flex:0 0 auto;margin-left:-3px;font-size:16px;font-weight:700;line-height:1;color:var(--muted2)}
-.ctx-note{display:flex;flex-wrap:wrap;align-items:center;gap:1px 5px;font-size:9.5px;font-weight:500;line-height:1.42;
+.ctx-cta{flex:0 0 auto;margin-left:auto;display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;
+  background:#c2410c;color:#fff;font-size:10.4px;font-weight:850;letter-spacing:-.02em;line-height:1.35;
+  white-space:nowrap}
+.ctx-note{display:block;font-size:9.5px;font-weight:500;line-height:1.42;
   color:var(--muted2);letter-spacing:-.005em;word-break:keep-all}
-.ctx-ad{flex:0 0 auto;padding:1px 5px;border-radius:4px;background:#f1f3ee;color:#6f7a73;font-size:9.3px;font-weight:700;
-  letter-spacing:-.01em;line-height:1.35;white-space:nowrap}
 @media(max-width:400px){
   #list .ctxdeal{padding:8px 10px 7px;border-radius:12px}
-  .ctx-main{gap:6px}
+  .ctx-row{gap:6px}
   .ctx-name{font-size:12.4px}
   .ctx-price{font-size:11.8px;gap:3px}
   .ctx-price b{font-size:12.4px}
-  .ctx-note{font-size:9.2px;gap:1px 4px}
-  .ctx-ad{font-size:9px;padding:1px 4px}
+  .ctx-cta{font-size:9.8px;padding:2px 7px}
+  .ctx-note{font-size:9.2px}
+  .ctx-ad{font-size:9.2px;padding:1px 5px}
 }
 </style>
 </body>
