@@ -7126,5 +7126,44 @@ main{padding-top:9px;padding-bottom:30px}
 /* ── 2027-01-02 A안(서산): 탭 아이콘을 P3 직전 컬러 이모지로 복원 ── */
 @media(max-width:560px){.tab .ic{display:none}}
 </style>
+<script id="upd-date-js">
+/* 2027-01-02: 하드코딩된 '최종 업데이트 2026. 12. XX' → data/meta.json(없으면 DATA.meta.updated) 실제 갱신일 표시 */
+(function(){
+  var done = '';
+  var RE = /최종\s*업데이트\s*\d{4}\.\s?\d{1,2}\.\s?\d{1,2}\.?/g;
+  function fmt(u){
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(String(u || '').trim());
+    if (!m) return '';
+    return m[1] + '. ' + ('0' + m[2]).slice(-2) + '. ' + ('0' + m[3]).slice(-2);
+  }
+  function apply(u){
+    var s = fmt(u); if (!s || s === done) return false;
+    var els = document.querySelectorAll('.hupd, .upd, .fupd, footer .fl');
+    var hit = false;
+    for (var i = 0; i < els.length; i++){
+      var w = document.createTreeWalker(els[i], NodeFilter.SHOW_TEXT, null, false), n;
+      while ((n = w.nextNode())){
+        var t = n.nodeValue;
+        if (t.indexOf('최종 업데이트') < 0) continue;
+        var nt = t.replace(RE, function(mm){ return '최종 업데이트 ' + s + (/\.$/.test(mm) ? '.' : ''); });
+        if (nt !== t){ n.nodeValue = nt; hit = true; }
+      }
+    }
+    if (hit) done = s;
+    return hit;
+  }
+  function fromData(){
+    try {
+      if (typeof DATA !== 'undefined' && DATA && DATA.meta && DATA.meta.updated) return apply(DATA.meta.updated);
+    } catch(e){}
+    return false;
+  }
+  if (fromData()) return;
+  try{ fetch('data/meta.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){ if (j) apply((j.meta && j.meta.updated) || j.updated); }).catch(function(){}); }catch(e){}
+  var n = 0;
+  var t = setInterval(function(){ n++; if (fromData() || n > 40) clearInterval(t); }, 250);
+  window.addEventListener('load', function(){ fromData(); });
+})();
+</script>
 </body>
 </html>
