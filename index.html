@@ -826,7 +826,7 @@ footer .fnote{flex:1 1 100%;margin:0;font-size:11.5px;line-height:1.6;color:var(
   .toolbar .wrap{padding-top:10px;padding-bottom:9px}
   .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:9px}
   .tab{justify-content:center;gap:3px;padding:7px 2px;font-size:12px;letter-spacing:-.03em;min-width:0}
-  .tab .ic{display:inline-block;width:14px;height:14px;opacity:.78}
+  .tab .ic{display:none}
   .tab .num{font-size:10.2px;padding:0 4px;min-width:0;background:transparent;color:var(--muted2)}
   .tab[aria-selected="true"] .num{background:transparent;color:rgba(255,255,255,.8)}
   .tab .lg{display:none}
@@ -1794,7 +1794,7 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     <p class="fupd">최종 업데이트 2026. 12. 15.</p>
     <span class="fl"><span class="fdot"></span>서산 시내권 생활정보 · 네이버지도·카카오맵 교차확인</span>
     <span class="fright"><a class="frep-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSefxkluYM6Zz8fv6xk2s-F1BMDFyric_NjiFbKfHNaK-ny4jw/viewform?usp=pp_url&entry.1841348271=%EC%84%9C%EC%82%B0%20%EC%8B%9C%EB%82%B4%EA%B6%8C" target="_blank" rel="noopener" aria-label="정보 수정 제보 (새 탭, 구글 폼)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.4h16"/><path d="M14.2 4.4a2.4 2.4 0 0 1 3.4 3.4L8.4 17H5v-3.4Z"/></svg>정보 수정 제보</a><span class="ftxt">지도 링크는 카카오맵·네이버지도로 연결됩니다 · <a href="#top" id="totop">맨 위로</a></span></span>
-    <p class="fguide"><a href="./guide/">전체 목록 보기 →</a></p>
+    <p class="fguide"><a href="./guide/">전체 목록 보기 →</a> · <a href="./guide/sports/">운동·체육 정보 보기 →</a></p>
     <p class="fguide flegal"><a href="https://today-local.com/about/">사이트 소개</a> · <a href="https://today-local.com/privacy/">개인정보처리방침</a> · <a href="https://today-local.com/terms/">이용약관</a></p>
     <p class="fnote">상단 할인정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
     <p class="fnote" style="margin-top:4px">데이터 출처: 건강보험심사평가원 · 국토교통부(TAGO)</p>
@@ -2053,6 +2053,7 @@ const DEAL_CAT = {
 };
 
 const ICONS = {
+  trash:'<path d="M5 7h14"/><path d="M9.4 7V4.6h5.2V7"/><path d="M7.2 7l.9 11.2a1.8 1.8 0 0 0 1.8 1.6h4.2a1.8 1.8 0 0 0 1.8-1.6L16.8 7"/><path d="M10.4 10.8v5.4"/><path d="M13.6 10.8v5.4"/>',
   all:'<rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2.2"/>',
   korean:'<path d="M4 11.2h16a8 8 0 0 1-8 7.6 8 8 0 0 1-8-7.6Z"/><path d="M2.8 11.2h18.4"/><path d="M9.2 7.6c0-1.1.9-1.6.9-2.6"/><path d="M13.4 7.6c0-1.1.9-1.6.9-2.6"/>',
   western:'<path d="M7.2 3.4v6.2a2.4 2.4 0 0 0 4.8 0V3.4"/><path d="M9.6 9.6v11"/><path d="M17.4 3.2c-1.5 1.4-2.2 3.4-2.2 5.4 0 1.4.9 2.4 2.2 2.4v9.6"/>',
@@ -2093,31 +2094,37 @@ const ICONS = {
 
 /* 1단 탭 */
 const TIERS = [
-  { id:'clinic',  label:'병의원·약국',  sm:'병의원·약국',   icon:'medical', cat:'clinic', cats:['clinic','pharm'],
+  { id:'clinic',  label:'🏥 병의원·약국',  sm:'🏥 병의원·약국',   icon:'medical', cat:'clinic', cats:['clinic','pharm'],
     subs:[['night','🌙 야간진료'],['holiday','🗓 일·공휴일 진료'],['소아청소년과','소아청소년과'],['내과·가정의학과','내과·가정의학과'],['이비인후과','이비인후과'],
           ['정형외과·외과','정형외과·외과'],['산부인과','산부인과'],['피부과·비뇨기과·신경과','피부과·비뇨기과·신경과'],
           ['일반의원','일반의원'],['치과','치과'],['한의원·한방','한의원·한방'],['안과·기타 전문과','안과·기타'],['종합병원·응급','종합병원·응급'],['약국','약국']] },
-  { id:'mart',    label:'마트·편의',    sm:'마트·편의',   icon:'mart', cat:'mart',
+  { id:'mart',    label:'🛒 마트·편의',    sm:'🛒 마트·편의',   icon:'mart', cat:'mart',
     subs:[['대형마트·슈퍼','대형마트·슈퍼'],['동네마트·식자재','동네마트·식자재'],['편의점','편의점'],['생활·편의','생활·편의']] },
-  { id:'fitness', label:'운동·체육',    sm:'운동·체육',   icon:'fitness', cat:'fit',
-    subs:[['공공체육·수영','공공체육·수영'],['헬스·PT','헬스·PT'],['요가·필라테스','요가·필라테스'],
-          ['골프','골프'],['태권도·무예','태권도·무예']] },
-  { id:'park',    label:'놀이터·키즈',  sm:'놀이터·키즈', icon:'park', cat:'park',
+  { id:'waste',   label:'🗑️ 쓰레기·폐기물', sm:'🗑️ 쓰레기·폐기물', icon:'trash', cat:'waste', subs:[] },
+  { id:'park',    label:'🛝 놀이터·키즈',  sm:'🛝 놀이터·키즈', icon:'park', cat:'park',
     subs:[['근린공원·놀이터','근린공원·놀이터'],['키즈카페','키즈카페']] },
-  { id:'kids',    label:'나들이',       sm:'나들이', icon:'kids', cat:'kids',
+  { id:'kids',    label:'🚗 나들이',       sm:'🚗 나들이', icon:'kids', cat:'kids',
     subs:[['1h','1시간 내'],['2h','1~2시간 내'],['3h','2~3시간'],['indoor','복합몰·실내']] },
-  { id:'events',  label:'축제·공연',    sm:'축제·공연',   icon:'ev', cat:'events', subs:[] },
-  { id:'deal',    label:'내주변할인',   sm:'내주변할인',  icon:'gift', cat:'deal',
+  { id:'events',  label:'🎉 축제·공연',    sm:'🎉 축제·공연',   icon:'ev', cat:'events', subs:[] },
+  { id:'deal',    label:'🎁 내주변할인',   sm:'🎁 내주변할인',  icon:'gift', cat:'deal',
     subs:[['live','🔥 이벤트 중'],['beauty','뷰티·생활'],
           ['cafe','카페·빵·간식'],['chicken','버거·치킨·피자'],['mart','마트']] },
-  { id:'bus',     label:'버스노선표',   sm:'버스노선표',   icon:'bus',
+  { id:'bus',     label:'🚌 버스노선표',   sm:'🚌 버스노선표',   icon:'bus',
     subs:[['city','시내버스'],['inter','시외·고속·공항']] },
-  { id:'hotdeal', label:'무료퀴즈', sm:'무료퀴즈', icon:'fire', hot:true, subs:[] }
+  { id:'hotdeal', label:'🎁 무료퀴즈', sm:'🎁 무료퀴즈', icon:'fire', hot:true, subs:[] }
 ];
 /* ⭐ 즐겨찾기는 3×3 9번째 칸에서 검색창 옆 작은 별 버튼으로 이동(2026-12-09 파일럿).
    탭 목록에는 없지만 state.tier='fav' 화면은 그대로 쓴다. */
+
+/* 2027-01-02: 상단 3×3 탭에서 '운동·체육'을 빼고 '쓰레기·폐기물'로 교체(확정).
+   운동·체육 데이터·가이드(guide/sports/)는 그대로 보존하고, 푸터 링크로 진입한다. */
+const HIDDEN_TIERS = [
+  { id:'fitness', label:'운동·체육',    sm:'운동·체육',   icon:'fitness', cat:'fit',
+    subs:[['공공체육·수영','공공체육·수영'],['헬스·PT','헬스·PT'],['요가·필라테스','요가·필라테스'],
+          ['골프','골프'],['태권도·무예','태권도·무예']] },
+];
 const TIER_MAP = {};
-TIERS.forEach(t => TIER_MAP[t.id] = t);
+TIERS.concat(HIDDEN_TIERS).forEach(t => TIER_MAP[t.id] = t);
 
 /* 블록(카드 묶음) 스타일 */
 const META = {
@@ -2355,6 +2362,7 @@ function tierCount(tier){
   if (tier === 'bus') return null;
   if (tier === 'fav') return favTotal();
   if (tier === 'hotdeal') return null;   /* 실시간 데이터 — 개수는 탭 안에서 센다 */
+  if (tier === 'waste') return null;     /* 공식 안내 카드 — 개수 없음 */
   if (tier === 'events') return EVENTS.length;
   if (tier === 'deal') return DEALS.length;
   return ALL.filter(o => inTier(o, tier)).length;
@@ -3059,6 +3067,7 @@ function render(){
   else if (state.tier === 'bus') renderBus();
   else if (state.tier === 'events') renderEvents();
   else if (state.tier === 'deal') renderDeals();
+  else if (state.tier === 'waste') renderWaste();
   else renderPlaces();
   markDistances();
 }
@@ -3098,9 +3107,9 @@ function selectTier(id){
   const gr = document.querySelector('.georow');
   /* 내 위치 버튼은 히어로에 늘 보이게 둔다 (2026-12-15) */
   if (geoState.on && (id === 'bus' || id === 'events' || id === 'fav')) geoMsg('', false);
-  if (id === 'bus' || id === 'fav'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
-  el.searchbox.style.display = (id === 'bus' || id === 'hotdeal') ? 'none' : '';
-  if (el.searchrow) el.searchrow.classList.toggle('solo', id === 'bus' || id === 'hotdeal');
+  if (id === 'bus' || id === 'fav' || id === 'waste'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
+  el.searchbox.style.display = (id === 'bus' || id === 'hotdeal' || id === 'waste') ? 'none' : '';
+  if (el.searchrow) el.searchrow.classList.toggle('solo', id === 'bus' || id === 'hotdeal' || id === 'waste');
   renderAll();
   scrollListTop();
 }
@@ -5530,6 +5539,90 @@ try{ ctxDealMount(); }catch(e){}
   }catch(e){}
 })();
 
+/* ── 쓰레기·폐기물 배출 안내 (2027-01-02 신설) ─────────────────────────────
+   출처: 서산시 공식 페이지(seosan.go.kr) 2027-01-02 직접 확인.
+   확인하지 못한 세부(동네별 요일·품목별 수수료 전 항목 등)는 지어내지 않고 공식 페이지로 안내한다. */
+const WASTE = {
+  src: '서산시 공식 안내 기준 · 2027-01-02 확인',
+  lead: '서산시 공식 페이지에서 확인한 내용만 담았습니다. 동네별 세부 일정·수수료 전 항목은 맨 아래 공식 페이지에서 확인하세요.',
+  cards: [
+    { icon:'bin', c:'#1a7f63', tint:'#e7f4ee', title:'생활쓰레기 — 종량제 봉투', items:[
+      '종량제 규격봉투에 담아 <b>지정된 요일에 집 앞</b>에 배출합니다.',
+      '배출 시간은 <b>저녁 20:00 ~ 다음 날 오전 05:00</b>입니다.',
+      '<b>일요일은 수거하지 않아 토요일 밤 배출은 금지</b>됩니다. (일~금요일 밤 배출)',
+      '봉투: 일반용(흰색) 3·5·10·20·30·50ℓ / 재사용 봉투(쑥색) 3·10·20ℓ',
+      '봉투 가격: 3ℓ 70원 · 5ℓ 120원 · 10ℓ 230원 · 20ℓ 460원 · 30ℓ 690원 · 50ℓ 1,150원',
+      '재활용품·음식물쓰레기는 종량제 봉투에 넣지 않습니다.'
+    ], note:'공동주택은 단지의 배출 장소·시간 안내를 따르세요.' },
+    { icon:'food', c:'#b5560f', tint:'#fbeee4', title:'음식물쓰레기', items:[
+      '물기와 이물질을 최대한 제거한 뒤 <b>음식물 전용 수거용기</b>에 담아 지정된 요일에 배출합니다.',
+      '단독주택: 전용 용기에 <b>납부필증(스티커)</b>을 붙여 배출 · 공동주택: 음식물 전용 수거용기에 배출',
+      '뼈다귀·조개껍데기·복숭아 등 핵과류 씨·1회용 티백은 생활쓰레기로 배출합니다.'
+    ], note:'음식물이 섞인 일반쓰레기를 배출하면 수거가 거부되고, 적발 시 최고 100만원의 과태료가 부과됩니다.' },
+    { icon:'recycle', c:'#2f5f9e', tint:'#eaf0f9', title:'재활용품', items:[
+      '종이·유리병·캔·고철·플라스틱·비닐 등은 <b>일반 비닐봉투에 담거나 끈으로 묶어</b> 지정된 요일에 내 집 앞에 배출합니다.',
+      '종이팩은 내용물을 비우고 헹궈 펼치거나 압착해 일반 폐지와 섞지 않고 따로 배출합니다.',
+      '유리병·캔은 내용물을 비우고 뚜껑 등 다른 재질은 떼어 내고 배출합니다.'
+    ], note:'품목별 자세한 분리배출 요령은 아래 서산시 재활용품 배출방법 페이지에서 확인하세요.' },
+    { icon:'sofa', c:'#6a4b86', tint:'#f2ecf8', title:'대형폐기물', items:[
+      '가전제품·가구·사무용 기자재·냉난방기 등 종량제 봉투에 담기 어려운 폐기물입니다.',
+      '<b>인터넷 신고</b>: 빼기(bbegi.com) → 회원가입·로그인 → 배출 신고·수수료 납부 → 신청번호(납부필증)를 붙여 수거 장소에 배출',
+      '<b>방문 신고</b>: 읍·면·동 주민센터(또는 관리사무소)에 신고 → 수수료 납부·스티커 구매 → 납부필증을 붙여 배출',
+      '수수료: 품목·규격별 <b>1종 15,000원 ~ 6종 2,000원</b>'
+    ], note:'정확한 품목별 수수료는 서산시 대형폐기물 수수료 기준 페이지의 표에서 확인하세요. 불법 투기 시 100만원 이하의 과태료가 부과됩니다.' },
+    { icon:'tv', c:'#2c7d78', tint:'#e6f2f1', title:'폐가전제품 무상방문수거', items:[
+      'TV·냉장고·세탁기·에어컨 등 폐가전제품은 <b>무상 방문수거</b>로 처리합니다.',
+      '신청: <b>1599-0903</b>(평일 08:00~18:00, 주말·공휴일 휴무) 또는 www.15990903.or.kr'
+    ] },
+    { icon:'phone', c:'#155141', tint:'#e8f2ec', title:'문의처', items:[
+      '서산시청 자원순환과 <b>041-660-2033</b>',
+      '서산시 대형폐기물 인터넷 배출신고 안내 <b>041-660-2335</b>'
+    ], note:'서산시 대표전화 1422-45' }
+  ],
+  links: [
+    ['서산시 생활쓰레기 배출방법', 'https://www.seosan.go.kr/waste/contents.do?key=782'],
+    ['서산시 대형폐기물 처리', 'https://www.seosan.go.kr/waste/contents.do?key=784'],
+    ['대형폐기물 수수료 기준', 'https://www.seosan.go.kr/www/contents.do?key=1431'],
+    ['서산시 재활용품 배출방법', 'https://www.seosan.go.kr/www/contents.do?key=1568'],
+    ['서산시 대형폐기물 인터넷 배출신고', 'https://www.seosan.go.kr/waste/index.do'],
+    ['빼기 — 대형폐기물 신고', 'https://bbegi.com/'],
+    ['폐가전 무상방문수거 예약', 'https://www.15990903.or.kr'],
+    ['생활쓰레기 수거구역·업체', 'https://www.seosan.go.kr/waste/contents.do?key=785']
+  ],
+  caution: '이 안내는 2027-01-02 서산시 공식 페이지에서 확인한 내용만 담았습니다. 동네별 배출 요일·시간표, 품목별 수수료 전 항목 등 확인하지 못한 세부는 위 공식 페이지에서 확인하세요.'
+};
+
+/* 쓰레기·폐기물 안내 카드 아이콘 (선형) */
+const W_ICON = {
+  bin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14"/><path d="M9.4 7V4.6h5.2V7"/><path d="M7.2 7l.9 11.2a1.8 1.8 0 0 0 1.8 1.6h4.2a1.8 1.8 0 0 0 1.8-1.6L16.8 7"/><path d="M10.4 10.8v5.4"/><path d="M13.6 10.8v5.4"/></svg>',
+  food:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 11.6h14.4a7.2 7.2 0 0 1-14.4 0Z"/><path d="M8.4 9.2c0-1.3 1-1.5 1-2.8"/><path d="M12 9.2c0-1.3 1-1.5 1-2.8"/><path d="M15.6 9.2c0-1.3 1-1.5 1-2.8"/></svg>',
+  recycle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.3L4 8.5"/><path d="M4 4.5v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.3l1.7-1.8"/><path d="M20 19.5v-4h-4"/></svg>',
+  sofa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 11V8.6a2 2 0 0 1 2-2h9.6a2 2 0 0 1 2 2V11"/><path d="M3.4 12.4a1.9 1.9 0 0 1 3.8 0V15h9.6v-2.6a1.9 1.9 0 0 1 3.8 0V18H3.4Z"/><path d="M5.6 18v2.2"/><path d="M18.4 18v2.2"/></svg>',
+  tv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="4.8" width="17.6" height="11.8" rx="2"/><path d="M8.4 20.4h7.2"/><path d="M12 16.6v3.8"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.3 3.6h2.6l1.5 3.8-2 1.4a11.4 11.4 0 0 0 5.9 5.9l1.4-2 3.8 1.5v2.6a2.1 2.1 0 0 1-2.3 2.1A15.9 15.9 0 0 1 4.2 5.9a2.1 2.1 0 0 1 2.1-2.3Z"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 13.4a4 4 0 0 0 5.6 0l2.2-2.2a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M13.4 10.6a4 4 0 0 0-5.6 0l-2.2 2.2a4 4 0 0 0 5.6 5.6l1-1"/></svg>'
+};
+
+/* ── 쓰레기·폐기물 탭 렌더 (2027-01-02 신설) — 지자체 공식 안내 카드 ── */
+function renderWaste(){
+  const w = WASTE;
+  const cards = w.cards.map(c => '<section class="wcard" style="--wc:' + c.c + ';--wt:' + c.tint + '">'
+    + '<div class="whead"><span class="wico" aria-hidden="true">' + (W_ICON[c.icon] || '') + '</span><h3>' + c.title + '</h3></div>'
+    + '<ul class="wlist">' + c.items.map(t => '<li>' + t + '</li>').join('') + '</ul>'
+    + (c.note ? '<p class="wnote">' + c.note + '</p>' : '')
+    + '</section>').join('');
+  const links = w.links.map(l => '<a class="wlink" href="' + l[1] + '" target="_blank" rel="noopener noreferrer">' + l[0] + ' <span aria-hidden="true">→</span></a>').join('');
+  el.count.innerHTML = '<span class="where">쓰레기·폐기물</span> 배출 안내 · ' + w.src;
+  el.list.innerHTML = '<div class="wastewrap">'
+    + '<p class="wlead"><b>' + w.src + '</b><span>' + w.lead + '</span></p>'
+    + '<div class="wgrid">' + cards
+    + '<section class="wcard wlinks" style="--wc:#2f5f9e;--wt:#eaf0f9">'
+    + '<div class="whead"><span class="wico" aria-hidden="true">' + W_ICON.link + '</span><h3>공식 페이지에서 확인하기</h3></div>'
+    + '<div class="wlinkrow">' + links + '</div>'
+    + '<p class="wnote">' + w.caution + '</p>'
+    + '</section></div></div>';
+}
+
 renderAll();
 
 /* 메인 화면 렌더링을 마친 뒤 버스 탭 자료를 백그라운드로 미리 받아 둔다 — 탭 클릭 즉시 표시 */
@@ -7003,6 +7096,35 @@ main{padding-top:9px;padding-bottom:30px}
 .top3head .t3em{display:inline-flex;align-items:center;color:#8a5f0c}
 .evfire svg{width:11px;height:11px;flex:0 0 auto}
 .subrow button .lbl .cic{width:10px;height:10px;margin-right:4px;vertical-align:-1px;color:#1a8a4f}
+</style>
+<style id="waste-css">
+/* ── 2027-01-02: 쓰레기·폐기물 탭 (지자체 공식 안내 카드) ── */
+.wastewrap{margin-top:2px}
+.wlead{margin:0 0 9px;padding:9px 11px;border-radius:12px;background:#eef5f1;border:1px solid #d5e5dc;
+  font-size:12px;line-height:1.5;color:#33453d;letter-spacing:-.02em;word-break:keep-all}
+.wlead b{display:block;font-size:12.4px;font-weight:800;color:#14533f;margin-bottom:1px}
+.wlead span{display:block}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.wcard{background:var(--paper,#fff);border:1px solid var(--line,#e3e7e1);border-radius:15px;padding:13px 13px 12px;box-shadow:var(--sh1,0 1px 2px rgba(22,33,28,.05))}
+.whead{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.wico{flex:0 0 auto;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--wt,#eef3ef);color:var(--wc,#1a7f63)}
+.wico svg{width:17px;height:17px;display:block}
+.wcard h3{margin:0;font-size:14.2px;font-weight:800;line-height:1.32;letter-spacing:-.03em;color:var(--ink,#16211c);word-break:keep-all}
+.wlist{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.wlist li{position:relative;padding-left:12px;font-size:12.6px;line-height:1.56;color:#34423b;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+.wlist li::before{content:"";position:absolute;left:2px;top:8px;width:4px;height:4px;border-radius:50%;background:var(--wc,#1a7f63)}
+.wlist b{color:#16211c;font-weight:800}
+.wnote{margin:8px 0 0;padding:7px 9px;border-radius:9px;background:#f5f7f4;font-size:11.6px;line-height:1.5;color:#48554e;letter-spacing:-.015em;word-break:keep-all}
+.wlinks{grid-column:1/-1}
+.wlinks .wlinkrow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 2px}
+.wlink{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:5px 11px;border:1px solid #c9d9d1;border-radius:999px;background:#fff;color:#14533f;font-size:12px;font-weight:750;letter-spacing:-.02em;line-height:1.3;text-decoration:none;word-break:keep-all}
+.wlink span{flex:0 0 auto}
+@media(hover:hover){.wlink:hover{border-color:#8fb7a5;background:#f3faf6}}
+.wlink:focus-visible{outline:2px solid var(--green,#1f6b52);outline-offset:2px}
+@media(min-width:760px){.wgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+/* ── 2027-01-02 A안(서산): 탭 아이콘을 P3 직전 컬러 이모지로 복원 ── */
+@media(max-width:560px){.tab .ic{display:none}}
 </style>
 </body>
 </html>
